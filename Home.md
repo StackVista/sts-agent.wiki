@@ -6,7 +6,7 @@ To create a Debian package, you need the docker-sts-agent-build-deb-x64 docker c
 
   docker build --no-cache -t docker-sts-agent-build-deb-x64 .
 
-This requires you have an `stsbuild_rsa` key with access to the stackvista github repo's in the current directory. 
+This requires you have an `stsbuild_rsa` key with access to the stackvista github repo's in the current directory. Make sure that the permissions are correctly set; `chmod 600 ./stsbuild_rsa`
 
 Once you have docker-sts-agent-build-deb-x64, you can use it to build for example the 'withConnBeat' branch of the agent (replace local paths with paths valid on your machine):
 
