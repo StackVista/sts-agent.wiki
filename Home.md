@@ -13,3 +13,347 @@ Once you have docker-sts-agent-build-deb-x64, you can use it to build for exampl
   docker run -e OMNIBUS_SOFTWARE_BRANCH=master -e OMNIBUS_BRANCH=withConnBeat -e AGENT_BRANCH=withConnBeat -e PROJECT_DIR=sts-agent-omnibus -v /home/aengelen/pkg:/sts-agent-omnibus/pkg -v /home/aengelen/cache:/var/cache/omnibus -v /home/aengelen/sts-build-keys:/sts-build-keys docker-sts-agent-build-deb-x64
 
 This currently always builds a '0.0.0' version of the package.
+
+## Demo plugin
+Demo plugin that emits one event and one gauge per set interval.
+
+~/.datadog-agent/checks.d/eventspammer.py
+<pre>
+from checks import AgentCheck
+import time
+class EventSpammer(AgentCheck):
+    def check(self, instance):
+        self.log.info("emitting dummy gauge")
+        self.gauge('eventspammer.gauge', 1)
+
+        self.log.info("emitting dummy event")
+        self.event({
+            'timestamp': int(time.time()),
+            'source_type_name': "event_spammer_source",
+            'api_key' : "ABCDEFGHI",
+            'msg_title': "test title",
+            'msg_text': "test msg",
+            'tags': [
+                'test:tag',
+                'tag:1'
+            ]
+        })
+</pre>
+
+~/.datadog-agent/conf.d/eventspammer.yaml
+<pre>
+init_config:
+    min_collection_interval: 5
+
+instances:
+    [{}]
+</pre>
+
+## API Endpoints
+
+### Endpoint: intake
+
+HTTP POST to: /api/v1/intake/?api=\<api_key\>
+
+Note: truncated processes and metrics
+<pre>
+{
+    "agentVersion": "5.8.0",
+    "apiKey": "5f98193e83ece68c811df22174859355",
+    "collection_timestamp": 1467037580.595086,
+    "cpuIdle": 38.0,
+    "cpuStolen": 0,
+    "cpuSystem": 54.0,
+    "cpuUser": 8.0,
+    "cpuWait": 0,
+    "events": {
+        "eventspammer": [
+            {
+                "api_key": "ABCDEFGHI",
+                "msg_text": "test msg",
+                "msg_title": "test title",
+                "source_type_name": "event_spammer_source",
+                "tags": [
+                    "test:tag",
+                    "tag:1"
+                ],
+                "timestamp": 1467037584
+            }
+        ]
+    },
+    "external_host_tags": {},
+    "host-tags": {},
+    "internalHostname": "mac-wytze",
+    "ioStats": {
+        "disk0": {
+            "system.io.bytes_per_s": 660602.88
+        },
+        "disk2": {
+            "system.io.bytes_per_s": 0.0
+        },
+        "disk3": {
+            "system.io.bytes_per_s": 0.0
+        },
+        "disk4": {
+            "system.io.bytes_per_s": 0.0
+        }
+    },
+    "memBuffers": null,
+    "memCached": null,
+    "memPageTables": null,
+    "memPhysFree": 649.0625,
+    "memPhysPctUsable": 0.41200000000000003,
+    "memPhysTotal": null,
+    "memPhysUsable": 6744.97265625,
+    "memPhysUsed": 14711.33984375,
+    "memShared": null,
+    "memSlab": null,
+    "memSwapCached": null,
+    "memSwapFree": 786.0,
+    "memSwapPctFree": null,
+    "memSwapTotal": null,
+    "memSwapUsed": 1262.0,
+    "metrics": [
+        [
+            "system.disk.total",
+            1467037584,
+            487374848.0,
+            {
+                "device_name": "/dev/disk1",
+                "hostname": "mac-wytze",
+                "type": "gauge"
+            }
+        ],
+        [
+            "system.disk.free",
+            1467037584,
+            413437364.0,
+            {
+                "device_name": "/dev/disk1",
+                "hostname": "mac-wytze",
+                "type": "gauge"
+            }
+        ],
+        [
+            "eventspammer.gauge",
+            1467037584,
+            1,
+            {
+                "hostname": "mac-wytze",
+                "type": "gauge"
+            }
+        ],
+        [
+            "system.net.packets_out.count",
+            1467037584,
+            470.4736842105263,
+            {
+                "device_name": "en0",
+                "hostname": "mac-wytze",
+                "type": "gauge"
+            }
+        ],
+        [
+            "system.net.packets_in.count",
+            1467037584,
+            554.4736842105264,
+            {
+                "device_name": "en0",
+                "hostname": "mac-wytze",
+                "type": "gauge"
+            }
+        ]
+    ],
+    "os": "mac",
+    "processes": {
+        "apiKey": "5f98193e83ece68c811df22174859355",
+        "host": "mac-wytze",
+        "processes": [
+            [
+                "wytzehazenberg",
+                "80987",
+                "0.0",
+                "0.1",
+                "2503228",
+                "9880",
+                "s004",
+                "S+",
+                "2:12PM",
+                "0:23.20",
+                "vim"
+            ],
+            [
+                "wytzehazenberg",
+                "79040",
+                "0.0",
+                "0.2",
+                "2527308",
+                "37844",
+                "??",
+                "S",
+                "2:09PM",
+                "0:15.82",
+                "/opt/datadog-agent/embedded/bin/python /opt/datadog-agent/agent/agent.py foreground --use-local-forwarder"
+            ],
+            [
+                "wytzehazenberg",
+                "79039",
+                "0.0",
+                "0.2",
+                "2540112",
+                "29924",
+                "??",
+                "S",
+                "2:09PM",
+                "0:11.55",
+                "/opt/datadog-agent/embedded/bin/python /opt/datadog-agent/agent/ddagent.py"
+            ],
+            [
+                "wytzehazenberg",
+                "79038",
+                "0.0",
+                "0.2",
+                "2530504",
+                "32852",
+                "??",
+                "S",
+                "2:09PM",
+                "0:11.14",
+                "/opt/datadog-agent/embedded/bin/python /opt/datadog-agent/agent/dogstatsd.py --use-local-forwarder"
+            ],
+            [
+                "wytzehazenberg",
+                "79035",
+                "0.0",
+                "0.0",
+                "2478400",
+                "5540",
+                "??",
+                "Ss",
+                "2:09PM",
+                "0:01.99",
+                "/opt/datadog-agent/embedded/bin/python /opt/datadog-agent/bin/supervisord -c /opt/datadog-agent/etc/supervisor.conf"
+            ],
+            [
+                "wytzehazenberg",
+                "58859",
+                "0.0",
+                "0.0",
+                "2435856",
+                "680",
+                "s009",
+                "S+",
+                "1:32PM",
+                "0:00.05",
+                "tail -f ./collector.log"
+            ]
+        ]
+    },
+    "python": "2.7.11 (default, May 16 2016, 13:19:07) \n[GCC 4.2.1 Compatible Apple LLVM 7.0.2 (clang-700.1.81)]",
+    "resources": {},
+    "service_checks": [
+        {
+            "check": "datadog.agent.check_status",
+            "host_name": "mac-wytze",
+            "id": 2091,
+            "message": null,
+            "status": 0,
+            "tags": [
+                "check:ntp"
+            ],
+            "timestamp": 1467037584.680259
+        },
+        {
+            "check": "datadog.agent.check_status",
+            "host_name": "mac-wytze",
+            "id": 2092,
+            "message": null,
+            "status": 0,
+            "tags": [
+                "check:disk"
+            ],
+            "timestamp": 1467037584.681405
+        },
+        {
+            "check": "datadog.agent.check_status",
+            "host_name": "mac-wytze",
+            "id": 2093,
+            "message": null,
+            "status": 0,
+            "tags": [
+                "check:eventspammer"
+            ],
+            "timestamp": 1467037584.682277
+        },
+        {
+            "check": "datadog.agent.check_status",
+            "host_name": "mac-wytze",
+            "id": 2094,
+            "message": null,
+            "status": 0,
+            "tags": [
+                "check:network"
+            ],
+            "timestamp": 1467037584.709078
+        },
+        {
+            "check": "datadog.agent.up",
+            "host_name": "mac-wytze",
+            "id": 2095,
+            "message": null,
+            "status": 0,
+            "tags": null,
+            "timestamp": 1467037584.709122
+        }
+    ],
+    "system.load.1": 3.31,
+    "system.load.15": 2.25,
+    "system.load.5": 2.62,
+    "system.load.norm.1": 0.41375,
+    "system.load.norm.15": 0.28125,
+    "system.load.norm.5": 0.3275,
+    "system.uptime": 862103.6049060822,
+    "uuid": "f8c341c7a50a53759d8726c8c918c0a2"
+}
+</pre>
+
+## Endpoint: series
+
+HTTP POST: /api/v1/intake/?api_key=\<api_key\>
+
+<pre>
+{
+    "series": [
+        {
+            "device_name": null,
+            "host": "mac-wytze",
+            "interval": 10.0,
+            "metric": "datadog.dogstatsd.packet.count",
+            "points": [
+                [
+                    1467037580.0,
+                    0
+                ]
+            ],
+            "tags": null,
+            "type": "gauge"
+        },
+        {
+            "device_name": null,
+            "host": "mac-wytze",
+            "interval": 10.0,
+            "metric": "datadog.dogstatsd.serialization_status",
+            "points": [
+                [
+                    1467037593.243472,
+                    0.1
+                ]
+            ],
+            "tags": [
+                "status:success"
+            ],
+            "type": "rate"
+        }
+    ]
+}
+</pre>
