@@ -49,11 +49,13 @@ instances:
     [{}]
 </pre>
 
+You may want to restart datadog agent.
+
 ## API Endpoints
 
 ### Endpoint: intake
 
-HTTP POST to: /api/v1/intake/?api=\<api_key\>
+HTTP POST to: /intake/?api=\<api_key\>
 
 Note: truncated processes and metrics
 <pre>
@@ -319,7 +321,7 @@ Note: truncated processes and metrics
 
 ## Endpoint: series
 
-HTTP POST: /api/v1/intake/?api_key=\<api_key\>
+HTTP POST: /api/v1/series/?api_key=\<api_key\>
 
 <pre>
 {
