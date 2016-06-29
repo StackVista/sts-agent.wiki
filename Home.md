@@ -12,7 +12,7 @@ Once you have docker-sts-agent-build-deb-x64, you can use it to build for exampl
 
   docker run -e OMNIBUS_SOFTWARE_BRANCH=master -e OMNIBUS_BRANCH=withConnBeat -e AGENT_BRANCH=withConnBeat -e PROJECT_DIR=sts-agent-omnibus -v /home/aengelen/pkg:/sts-agent-omnibus/pkg -v /home/aengelen/cache:/var/cache/omnibus -v /home/aengelen/sts-build-keys:/sts-build-keys docker-sts-agent-build-deb-x64
 
-This currently always builds a '0.0.0' version of the package.
+This currently always builds a '0.0.0' version of the package. Don't build on a mac.
 
 ## Demo plugin
 Demo plugin that emits one event and one gauge per set interval.
