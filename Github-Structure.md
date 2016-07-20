@@ -1,0 +1,1 @@
+![](https://github.com/StackVista/sts-agent/blob/master/sts-agent-diagram.jpg)
