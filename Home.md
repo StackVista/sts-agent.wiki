@@ -1,16 +1,53 @@
 ## Packaging
 
-### Debian
+### Debian-package
 
 To create a Debian package, you need the docker-sts-agent-build-deb-x64 docker container. 
 
-1. Build it with: ```docker build --no-cache -t docker-sts-agent-build-deb-x64 .```
-2. This requires you have an `stsbuild_rsa` key with access to the stackvista github repo's in the current directory. Make sure that the permissions are correctly set; `chmod 600 ./stsbuild_rsa`
-3. Once you have docker-sts-agent-build-deb-x64, you can use it to build for example the 'withConnBeat' branch of the agent (replace local paths with paths valid on your machine):
+1. Clone (https://github.com/StackVista/docker-sts-agent-build-deb-x64)
+2. Build ```docker build --no-cache -t docker-sts-agent-build-deb-x64 .```
 
-  `docker run -e OMNIBUS_SOFTWARE_BRANCH=master -e OMNIBUS_BRANCH=withConnBeat -e AGENT_BRANCH=withConnBeat -e PROJECT_DIR=sts-agent-omnibus -v /home/aengelen/pkg:/sts-agent-omnibus/pkg -v /home/aengelen/cache:/var/cache/omnibus -v /home/aengelen/sts-build-keys:/sts-build-keys docker-sts-agent-build-deb-x64`
+  * Add `stsbuild_rsa` to the directory. Should be an rsa key with access to the stackvista github repo's in the current directory
+  * Set permission `chmod 600 ./stsbuild_rsa`
+3. Run the builder  (two strategies, for osx or linux users)
 
-This currently always builds a '0.0.0' version of the package. Don't build on a mac.
+***
+
+*Run the builder for linux users*
+```
+docker run -e OMNIBUS_SOFTWARE_BRANCH=master 
+           -e OMNIBUS_BRANCH=withConnBeat 
+           -e AGENT_BRANCH=withConnBeat 
+           -e PROJECT_DIR=sts-agent-omnibus 
+           -v <local_dir>/pkg:/sts-agent-omnibus/pkg 
+           -v <local_dir>/cache:/var/cache/omnibus 
+           -v <local_dir>/sts-build-keys:/sts-build-keys 
+           docker-sts-agent-build-deb-x64
+```
+
+***
+
+*Run the builder for osx users*  
+There seems to be an issue with volume sharing with docker OSX and compiling datadog, that results in instable compilation or hanging builds. To avoid this problem, use docker container data sharing to keep te cache:
+
+4. Create a cache container `docker create -v /var/cache/omnibus --name omnicache debian:wheezy /bin/true` 
+
+```
+docker run -e OMNIBUS_SOFTWARE_BRANCH=master 
+           -e OMNIBUS_BRANCH=withConnBeat 
+           -e AGENT_BRANCH=withConnBeat 
+           -e PROJECT_DIR=sts-agent-omnibus 
+           -v *<customdir>*/pkg:/sts-agent-omnibus/pkg 
+           -v *<customdir>*/sts-build-keys:/sts-build-keys 
+           --volumes-from omnicache 
+           docker-sts-agent-build-deb-x64
+```
+
+***
+
+Once you have docker-sts-agent-build-deb-x64, you can use it to build for example the 'withConnBeat' branch of the agent (replace local paths with paths valid on your machine):
+
+This currently always builds a '0.0.0' version of the package.
 
 ## Demo plugin
 Demo plugin that emits one event and one gauge per set interval.
