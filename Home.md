@@ -1,6 +1,6 @@
 ## Packaging
 
-[[https://github.com/StackVista/sts-agent/blob/images/sts-agent-diagram|alt=diagram]]
+[[https://github.com/StackVista/sts-agent/blob/images/sts-agent-diagram.jpg|alt=diagram]]
 
 ### Debian-package
 
