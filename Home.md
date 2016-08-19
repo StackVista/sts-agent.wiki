@@ -12,8 +12,11 @@ The differences between sts-agent and the upstream dd-agent is that we want cust
 
 * /etc/dd-agent should be /etc/sts-agent
 * /opt/datadog-agent should be /opt/stackstate-agent
+* /var/log/datadog should be /var/log/stackstate
 * config file should be stackstate.conf
 * url config parameter should be sts_url
+
+Automating these updates has proven hard to automate reliably, so our current strategy is to perform these changes manually, aided by some scripts to make detecting new violations easier.
 
 ## Packaging
 
