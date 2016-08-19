@@ -6,6 +6,15 @@ By convention, we `git remote add upstream git@github.com:DataDog/dd-agent`.
 
 Current differences between the dd-agent and the sts-agent can be seen via `git diff remotes/upstream/master master`. (do `git fetch --all` to refresh your data)
 
+## Differences
+
+The differences between sts-agent and the upstream dd-agent is that we want customers to come to us for support first instead of bothering upstream, so in most customer-facing outputs we want to show 'sts' and 'StackState' rather than 'dd' and 'Datadog'. Changes include:
+
+* /etc/dd-agent should be /etc/sts-agent
+* /opt/datadog-agent should be /opt/stackstate-agent
+* config file should be stackstate.conf
+* url config parameter should be sts_url
+
 ## Packaging
 
 [[https://github.com/StackVista/sts-agent/blob/images/sts-agent-diagram.jpg|alt=diagram]]
