@@ -1,5 +1,7 @@
 ## Packaging
 
+[[https://github.com/StackVista/sts-agent/blob/images/sts-agent-diagram|alt=diagram]]
+
 ### Debian-package
 
 To create a Debian package, you need the docker-sts-agent-build-deb-x64 docker container. 
