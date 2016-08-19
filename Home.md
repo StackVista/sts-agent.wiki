@@ -2,9 +2,9 @@
 
 'master' of this repository is the latest version of the sts-agent. When we want updates from the upstream dd-agent, we merge those from the upstream master into the master branch in this repository.
 
-By convention, we `git add upstream git@github.com:DataDog/dd-agent`.
+By convention, we `git remote add upstream git@github.com:DataDog/dd-agent`.
 
-Current differences between the dd-agent and the sts-agent can be seen via `git diff remotes/upstream/master master`. 
+Current differences between the dd-agent and the sts-agent can be seen via `git diff remotes/upstream/master master`. (do `git fetch --all` to refresh your data)
 
 ## Packaging
 
