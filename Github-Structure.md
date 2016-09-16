@@ -1,1 +1,1 @@
-![](https://github.com/StackVista/sts-agent/blob/master/sts-agent-diagram.jpg)
+![](https://github.com/StackVista/sts-agent/blob/images/sts-agent-diagram.jpg)
