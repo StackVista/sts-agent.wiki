@@ -6,6 +6,12 @@ By convention, we `git remote add upstream git@github.com:DataDog/dd-agent`.
 
 Current differences between the dd-agent and the sts-agent can be seen via `git diff remotes/upstream/master master`. (do `git fetch --all` to refresh your data)
 
+Branch references can be found throughout the build files in docker-sts-agent-build-deb-x64 and sts-agent-omnibus. Here we maintain a list of branch references which have to be updated when forking a feature branch and merging.
+
+  * docker-sts-agent-build-deb-x64/deb-x86/Dockerfile
+  * docker-sts-agent-build-deb-x64/deb-x86/docker_build.sh
+  * sts-agent-omnibus/sotware/datadog-agent.rb:23
+
 ## Differences
 
 The differences between sts-agent and the upstream dd-agent is that we want customers to come to us for support first instead of bothering upstream, so in most customer-facing outputs we want to show 'sts' and 'StackState' rather than 'dd' and 'Datadog'. Changes include:
