@@ -75,7 +75,7 @@ docker run -e OMNIBUS_SOFTWARE_BRANCH=master
 
 Once you have docker-sts-agent-build-deb-x64, you can use it to build for example the 'withConnBeat' branch of the agent (replace local paths with paths valid on your machine):
 
-This currently always builds a '0.0.0' version of the package.
+Changing the version requires you to set a tag on the sts-agent branch and edit `config.py`'s AGENT_VERSION variable. The build should detect the latest tag and use that. Also, change `build_docker.sh` in the docker-sts-agent-build-deb-x64 repo to reflect the correct version.
 
 ## Demo plugin
 Demo plugin that emits one event and one gauge per set interval.
