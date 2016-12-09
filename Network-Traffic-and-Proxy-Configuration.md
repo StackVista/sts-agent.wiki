@@ -1,10 +1,7 @@
 ## Network Security
 
-1. **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
+1. **Traffic is always initiated by the agent to StackState. No sessions are ever initiated from StackState back to the agent**
 2. All traffic is sent over SSL
-3. The destination for all agent data is
-    1. **Agents < 5.2.0** `app.datadoghq.com`
-    1. **Agents >= 5.2.0** `<version>-app.agent.datadoghq.com`
 
 > This decision was taken after the POODLE problem, see the [new agent endpoints details](#new-agent-endpoints)
 
@@ -62,9 +59,9 @@ To regenerate this list, you can run this small shell script [located here](http
 ## Open Ports
 
 * 17123/tcp: agent forwarder, used to buffer traffic in case of network
-  splits between the agent and Datadog
+  splits between the agent and StackState
 * 17124/tcp: optional graphite adapter
-* 8125/udp: dogstatsd
+* 8125/udp: stsstatsd
 
 Starting with version 3.4.0, these ports are available on localhost
 (127.0.0.1, ::1 and fe80::1 only), unless `non_local_traffic` is set
@@ -74,23 +71,10 @@ to true.
 
 ### Debian, Ubuntu, RedHat, CentOS Mac OS X
 
-In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
+In most cases (on linux) you run the agent by installing `stackstate-agent`: In that case traffic flows like this:
 
-    datadog-agent --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
-
-_Or `<version>-app.agent.datadoghq.com` from version 5.2.x_
+    stackstate-agent --(localhost:17123)--> stackstate-agent --(https)--> https://stackstate.yourcompany.com
 
 ## Using Proxies
 
 For a detailed configuration guide on proxy setup, head over to [Proxy Configuration](Proxy-Configuration).
-
-## New agent endpoints
-
-Starting with Agent 5.2.0, we switched to versioned endpoints, i.e. each version of the agent will hit a different endpoint based on the version of the *Forwarder*.
-
-i.e. Agent 5.2.0 will hit 5-2-0-app.agent.datadoghq.com
-This decision was made to allow us to route traffic differently according to the Datadog Agent version so we can provide new functionalities to newer versions of the Agent without breaking compatibility with older versions of the agent.
-
-It is safe to assume that we'll be using *.agent.datadoghq.com for a while, however, the -app suffix will likely change in a future version of the Datadog Agent as we are working on a better separation of metrics and metadata.
-
-As a consequence you should whitelist *.agent.datadoghq.com in your firewalls.
