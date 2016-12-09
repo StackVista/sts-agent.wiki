@@ -3,8 +3,6 @@
 1. **Traffic is always initiated by the agent to StackState. No sessions are ever initiated from StackState back to the agent**
 2. All traffic is sent over SSL
 
-> This decision was taken after the POODLE problem, see the [new agent endpoints details](#new-agent-endpoints)
-
 It is a **CNAME**; its IP address is subject to change but belongs to the ranges:
 ``` 
 23.20.0.0/14 (23.20.0.1 - 23.23.255.254)
