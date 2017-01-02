@@ -511,3 +511,52 @@ HTTP POST: /api/v1/series?api_key=\<api_key\>
     ]
 }
 </pre>
+
+## Topology information in the Agent
+
+The agent's check function exposes the following functions to the user:
+<pre>
+/* Create or update. */
+self.announceComponent(id, display_name, description, type, collection_timestamp, tags)
+self.announceRelation(from_id, to_id, type)
+
+/* Remove */
+self.removeComponent(id)
+self.removeRelation(id)
+</pre>
+Use `announceComponent` to publish new components, and `announceRelation` for relations, to our backend. Updates about components should also be send through `announceComponent`. Use `removeComponent` to explicitly remove components and use `removeRelation` to explicitly remove relations.
+
+The information provided by these functions are collected in batches and are pushed to Stackstate's receiver after a configurable interval. The following format is used between the Agent's collector and the Stackstate receiver:
+
+<pre>
+{
+	components: [
+		{
+		  id: string
+		  display_name: string
+		  description: string
+		  type: string // domain dependent; docker container, ...
+		  collection_timestamp: option(long)
+		  tags: string[] // (key:value; key=string, value={string|float|int|boolean})
+		},
+		...
+	],
+	relations: [
+		{
+			from_id: string
+			to_id: string
+			type: string
+		},
+		...
+	],
+	dropped_components: string[],
+	dropped_relations: [
+		{
+			from_id: string
+			to_id: string
+			type: string	
+		},
+		...
+	]
+}
+</pre>
