@@ -379,7 +379,8 @@ Note: truncated processes and metrics
     "system.load.norm.5": 0.3275,
     "system.uptime": 862103.6049060822,
     "uuid": "f8c341c7a50a53759d8726c8c918c0a2",
-    "topology": {
+    "topology":
+        {
 	"components": [
 		{
 		  "id": "comp1",
@@ -404,7 +405,8 @@ Note: truncated processes and metrics
 		}
 	],
 	dropped_components: [],
-	dropped_relations: []}
+	dropped_relations: []
+    }
 }
 </pre>
 
