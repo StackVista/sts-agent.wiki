@@ -543,7 +543,7 @@ HTTP POST: /api/v1/series?api_key=\<api_key\>
 The agent's check function exposes the following functions to the user:
 <pre>
 /* Create or update. */
-self.announce_component(id, display_name, description, type, collection_timestamp, tags)
+self.announce_component(id, display_name, description, type, tags)
 self.announce_relation(from_id, to_id, type)
 
 /* Remove */
@@ -562,7 +562,6 @@ The information provided by these functions are collected in batches and are pus
 		  display_name: string
 		  description: string
 		  type: string // domain dependent; docker container, ...
-		  collection_timestamp: option(long)
 		  tags: string[] // (key:value; key=string, value={string|float|int|boolean})
 		},
 		...
