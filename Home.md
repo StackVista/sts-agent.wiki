@@ -378,7 +378,33 @@ Note: truncated processes and metrics
     "system.load.norm.15": 0.28125,
     "system.load.norm.5": 0.3275,
     "system.uptime": 862103.6049060822,
-    "uuid": "f8c341c7a50a53759d8726c8c918c0a2"
+    "uuid": "f8c341c7a50a53759d8726c8c918c0a2",
+    "topology": {
+	"components": [
+		{
+		  "id": "comp1",
+		  "display_name": "my component 1",
+		  "description": "some description",
+		  "type": "container",
+		  "tags": { "command": "mycommand", "status": 1 }
+		},
+                {
+		  "id": "comp2",
+		  "display_name": "my component 2",
+		  "description": "some description",
+		  "type": "container",
+		  "tags": { "command": "mycommand2", "status": 1 }
+		}
+	],
+	"relations": [
+		{
+			"from_id": "comp1",
+			"to_id": "comp2",
+			"type": "uses"
+		}
+	],
+	dropped_components: [],
+	dropped_relations: []}
 }
 </pre>
 
@@ -526,7 +552,7 @@ self.remove_relation(from_id, to_id, type)
 </pre>
 Use `announce_component` to publish new components, and `announce_relation` for relations, to our backend. Updates about components should also be send through `announce_component`. Use `remove_component` to explicitly remove components and use `remove_relation` to explicitly remove relations.
 
-The information provided by these functions are collected in batches and are pushed to Stackstate's receiver after a configurable interval. The following format is used between the Agent's collector and the Stackstate receiver:
+The information provided by these functions are collected in batches and are pushed to Stackstate's receiver as part of the agent data in the "topology" field. The following format is used between the Agent's collector and the Stackstate receiver:
 
 <pre>
 {
