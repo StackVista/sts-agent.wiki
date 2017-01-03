@@ -394,7 +394,8 @@ Note: truncated processes and metrics
 		  "display_name": "my component 2",
 		  "description": "some description",
 		  "type": "container",
-		  "tags": { "command": "mycommand2", "status": 1 }
+		  "tags": [],
+                  "payload": {}
 		}
 	],
 	"relations": [
@@ -562,7 +563,8 @@ The information provided by these functions are collected in batches and are pus
 		  display_name: string
 		  description: string
 		  type: string // domain dependent; docker container, ...
-		  tags: string[] // (key:value; key=string, value={string|float|int|boolean})
+		  tags: string[],
+                  payload: json
 		},
 		...
 	],
