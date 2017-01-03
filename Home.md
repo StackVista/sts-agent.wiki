@@ -522,7 +522,7 @@ self.announce_relation(from_id, to_id, type)
 
 /* Remove */
 self.remove_component(id)
-self.remove_relation(id)
+self.remove_relation(from_id, to_id, type)
 </pre>
 Use `announce_component` to publish new components, and `announce_relation` for relations, to our backend. Updates about components should also be send through `announce_component`. Use `remove_component` to explicitly remove components and use `remove_relation` to explicitly remove relations.
 
