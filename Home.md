@@ -403,9 +403,7 @@ Note: truncated processes and metrics
 			"to_id": "comp2",
 			"type": "uses"
 		}
-	],
-	dropped_components: [],
-	dropped_relations: []
+	]
     }
 }
 </pre>
@@ -574,15 +572,6 @@ The information provided by these functions are collected in batches and are pus
 			from_id: string
 			to_id: string
 			type: string
-		},
-		...
-	],
-	dropped_components: string[],
-	dropped_relations: [
-		{
-			from_id: string
-			to_id: string
-			type: string	
 		},
 		...
 	]
