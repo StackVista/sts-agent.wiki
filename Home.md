@@ -517,14 +517,14 @@ HTTP POST: /api/v1/series?api_key=\<api_key\>
 The agent's check function exposes the following functions to the user:
 <pre>
 /* Create or update. */
-self.announceComponent(id, display_name, description, type, collection_timestamp, tags)
-self.announceRelation(from_id, to_id, type)
+self.announce_component(id, display_name, description, type, collection_timestamp, tags)
+self.announce_relation(from_id, to_id, type)
 
 /* Remove */
-self.removeComponent(id)
-self.removeRelation(id)
+self.remove_component(id)
+self.remove_relation(id)
 </pre>
-Use `announceComponent` to publish new components, and `announceRelation` for relations, to our backend. Updates about components should also be send through `announceComponent`. Use `removeComponent` to explicitly remove components and use `removeRelation` to explicitly remove relations.
+Use `announce_component` to publish new components, and `announce_relation` for relations, to our backend. Updates about components should also be send through `announce_component`. Use `remove_component` to explicitly remove components and use `remove_relation` to explicitly remove relations.
 
 The information provided by these functions are collected in batches and are pushed to Stackstate's receiver after a configurable interval. The following format is used between the Agent's collector and the Stackstate receiver:
 
