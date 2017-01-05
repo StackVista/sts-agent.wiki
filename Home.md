@@ -547,37 +547,44 @@ Exceptions thrown in checks are logged in `/var/log/collector.log`. Checks are e
 The agent's check function exposes the following functions to the user:
 <pre>
 /* Create or update. */
-self.announce_component(id, display_name, description, type, tags)
-self.announce_relation(from_id, to_id, type)
-
-/* Remove */
-self.remove_component(id)
-self.remove_relation(from_id, to_id, type)
+self.component(instance_key, id, type, data={})
+self.relation(instance_key, source_id, target_id, type, data={})
 </pre>
-Use `announce_component` to publish new components, and `announce_relation` for relations, to our backend. Updates about components should also be send through `announce_component`. Use `remove_component` to explicitly remove components and use `remove_relation` to explicitly remove relations.
 
 The information provided by these functions are collected in batches and are pushed to Stackstate's receiver as part of the agent data in the "topology" field. The following format is used between the Agent's collector and the Stackstate receiver:
 
 <pre>
 {
-	components: [
-		{
-		  id: string
-		  display_name: string
-		  description: string
-		  type: string // domain dependent; docker container, ...
-		  tags: string[],
-                  payload: json
-		},
-		...
-	],
-	relations: [
-		{
-			from_id: string
-			to_id: string
-			type: string
-		},
-		...
-	]
+  instance: {
+    type: string,
+    ... // unique instance identification, in case of mesos an url: string field is added
+  },
+  components: [
+      {
+        externalId: string,
+        type: {
+          name: string // {docker | unknown}
+        },
+        data: {
+          ... // dict / struct
+        }
+      },
+      ...
+  ],
+  relations: [
+      {
+          externalId: string,
+          type: {
+            "name": string
+          },
+          sourceId: string,
+          targetId; string,
+          data: {
+            ... // dict /struct
+          }
+
+      },
+      ...
+  ]
 }
 </pre>
