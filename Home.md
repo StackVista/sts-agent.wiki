@@ -539,6 +539,9 @@ HTTP POST: /api/v1/series?api_key=\<api_key\>
 }
 </pre>
 
+## Exceptions in checks
+Exceptions thrown in checks are logged in `/var/log/collector.log`. Checks are executed periodically, which is configurable in the check's configuration. Exceptions do not affect the periodically running of a check.
+
 ## Topology information in the Agent
 
 The agent's check function exposes the following functions to the user:
