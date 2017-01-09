@@ -551,6 +551,80 @@ self.component(instance_key, id, type, data={})
 self.relation(instance_key, source_id, target_id, type, data={})
 </pre>
 
+Minimal json schema of this data type
+
+<pre>
+{
+  "type": "object",
+  "properties": {
+    "internalHostname": {
+      "type": "string"
+    },
+    "collection_timestamp": {
+      "type": "double (epoch in seconds)"
+    },
+    "events": {
+      "type": "object",
+      "properties": {
+        "<eventKey>": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "msg_text": {
+                "type": "string"
+              },
+              "msg_title": {
+                "type",
+                "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "timestamp": {
+                "type": "int (epoch in seconds)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": [
+      "string",
+      "int (epoch in seconds)",
+      "double",
+      {
+        "type": "object",
+        "properties": {
+          "device_name": {
+            "type": "string"
+          },
+          "hostname": {
+            "type": "string"
+          },
+          "type": {
+            "enum": ["gauge", "count", "rate", "counter"]
+          }
+        }
+      }
+    ],
+    "service_checks": {
+      "type": "array"
+    }
+  }
+  "required": [
+    "internalHostName",
+    "collection_timestamp",
+    "events",
+    "metrics",
+    "service_checks"
+  ]
+}
+</pre>
+
 The information provided by these functions are collected in batches and are pushed to Stackstate's receiver as part of the agent data in the "topology" field. The following format is used between the Agent's collector and the Stackstate receiver:
 
 <pre>
