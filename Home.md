@@ -445,7 +445,8 @@ Minimal json schema of this data type
               "timestamp": {
                 "type": "int (epoch in seconds)"
               }
-            }
+            },
+            "required": ["msg_text", "msg_title", "tags", "timestamp"]
           }
         }
       }
@@ -466,7 +467,8 @@ Minimal json schema of this data type
           "type": {
             "enum": ["gauge", "count", "rate", "counter"]
           }
-        }
+        },
+        "required": ["device_name", "hostname", "type"]
       }
     ],
     "service_checks": {
