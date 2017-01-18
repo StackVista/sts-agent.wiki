@@ -635,8 +635,8 @@ The information provided by these functions are collected in batches and are pus
 {
   topologies: [
                 {
-                  starts_snapshot: optional[boolean],
-                  stops_snapshot: optional[boolean],  
+                  start_snapshot: optional[boolean],
+                  stop_snapshot: optional[boolean],  
                   instance: {
                     type: string,   //mesos
                     url: string     // http://locahost:8080/
