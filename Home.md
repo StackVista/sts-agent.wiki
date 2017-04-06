@@ -488,72 +488,53 @@ Minimal json schema of this data type
 </pre>
 
 ### Endpoints: intake/metrics and intake/metadata
-The data going to `intake/` can be split up to `intake/metrics` and `intake/metadata` when setting `merge_payloads=False` in the `emit` function in class `AgentPayload`. The default is that the data is being merged and posted to `intake/`.
+The data going to `intake/` can be split up to `intake/metrics` and `intake/metadata` when setting `merge_payloads=False` in the `emit` function of class `AgentPayload`. The default is that the data is being merged and posted to `intake/`.
 
 The split is based on payload keys , for reference see class `AgentPayload` in `collector.py`.
 
 Example excerpt:
 <pre>
 {
-    "headers": {
-        "accept": "text/html, */*",
-        "accept-encoding": "gzip",
-        "connection": "keep-alive",
-        "content-encoding": "deflate",
-        "content-length": "861",
-        "content-md5": "aaa173fe940bec8d0cd0a124f7b31970",
-        "content-type": "application/json",
-        "dd-collector-version": "5.12.0",
-        "dd-forwarder-version": "5.12.0",
-        "host": "192.168.2.32:7070",
-        "user-agent": "StackState Agent/5.12.0"
+    "agentVersion": "5.12.0",
+    "agent_checks": [
+        [
+            "redisdb",
+            "redis",
+            0,
+            "OK",
+            "",
+            {
+                "version": "3.2.8"
+            }
+        ]
+    ],
+    "apiKey": "none",
+    "external_host_tags": {},
+    "gohai": "{\"cpu\":{\"cache_size\":\"6144 KB\",\"cpu_cores\":\"4\",\"cpu_logical_processors\":\"4\",\"family\":\"6\",\"mhz\":\"2793.066\",\"model\":\"70\",\"model_name\":\"Intel(R) Core(TM) i7-4980HQ CPU @ 2.80GHz\",\"stepping\":\"1\",\"vendor_id\":\"GenuineIntel\"},\"filesystem\":[{\"kb_size\":\"61891364\",\"mounted_on\":\"/\",\"name\":\"none\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/dev\",\"name\":\"tmpfs\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/sys/fs/cgroup\",\"name\":\"tmpfs\"},{\"kb_size\":\"61891364\",\"mounted_on\":\"/etc/hosts\",\"name\":\"/dev/sda2\"},{\"kb_size\":\"65536\",\"mounted_on\":\"/dev/shm\",\"name\":\"shm\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/sys/firmware\",\"name\":\"tmpfs\"}],\"gohai\":{\"build_date\":\"Mon Mar 20 15:41:36 UTC 2017\",\"git_branch\":\"last-stable\",\"git_hash\":\"bff26dd\",\"go_version\":\"go version go1.3.3 linux/amd64\"},\"memory\":{\"swap_total\":\"4095996kB\",\"total\":\"2046864kB\"},\"network\":{\"ipaddress\":\"172.17.0.2\",\"ipaddressv6\":\"fe80::42:acff:fe11:2\",\"macaddress\":\"02:42:ac:11:00:02\"},\"platform\":{\"GOOARCH\":\"amd64\",\"GOOS\":\"linux\",\"goV\":\"1.3.3\",\"hardware_platform\":\"x86_64\",\"hostname\":\"f3a70779512e\",\"kernel_name\":\"Linux\",\"kernel_release\":\"4.9.8-moby\",\"kernel_version\":\"#1 SMP Wed Feb 8 09:56:43 UTC 2017\",\"machine\":\"x86_64\",\"os\":\"GNU/Linux\",\"processor\":\"x86_64\",\"pythonV\":\"2.7.13\"}}",
+    "host-tags": {},
+    "meta": {
+        "hostname": "f3a70779512e",
+        "socket-fqdn": "f3a70779512e",
+        "socket-hostname": "f3a70779512e",
+        "timezones": [
+            "UTC",
+            "UTC"
+        ]
     },
-    "method": "POST",
-    "payload": {
-        "agentVersion": "5.12.0",
-        "agent_checks": [
-            [
-                "redisdb",
-                "redis",
-                0,
-                "OK",
-                "",
-                {
-                    "version": "3.2.8"
-                }
-            ]
+    "systemStats": {
+        "cpuCores": 4,
+        "machine": "x86_64",
+        "nixV": [
+            "Ubuntu",
+            "16.04",
+            "xenial"
         ],
-        "apiKey": "none",
-        "external_host_tags": {},
-        "gohai": "{\"cpu\":{\"cache_size\":\"6144 KB\",\"cpu_cores\":\"4\",\"cpu_logical_processors\":\"4\",\"family\":\"6\",\"mhz\":\"2793.066\",\"model\":\"70\",\"model_name\":\"Intel(R) Core(TM) i7-4980HQ CPU @ 2.80GHz\",\"stepping\":\"1\",\"vendor_id\":\"GenuineIntel\"},\"filesystem\":[{\"kb_size\":\"61891364\",\"mounted_on\":\"/\",\"name\":\"none\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/dev\",\"name\":\"tmpfs\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/sys/fs/cgroup\",\"name\":\"tmpfs\"},{\"kb_size\":\"61891364\",\"mounted_on\":\"/etc/hosts\",\"name\":\"/dev/sda2\"},{\"kb_size\":\"65536\",\"mounted_on\":\"/dev/shm\",\"name\":\"shm\"},{\"kb_size\":\"1023432\",\"mounted_on\":\"/sys/firmware\",\"name\":\"tmpfs\"}],\"gohai\":{\"build_date\":\"Mon Mar 20 15:41:36 UTC 2017\",\"git_branch\":\"last-stable\",\"git_hash\":\"bff26dd\",\"go_version\":\"go version go1.3.3 linux/amd64\"},\"memory\":{\"swap_total\":\"4095996kB\",\"total\":\"2046864kB\"},\"network\":{\"ipaddress\":\"172.17.0.2\",\"ipaddressv6\":\"fe80::42:acff:fe11:2\",\"macaddress\":\"02:42:ac:11:00:02\"},\"platform\":{\"GOOARCH\":\"amd64\",\"GOOS\":\"linux\",\"goV\":\"1.3.3\",\"hardware_platform\":\"x86_64\",\"hostname\":\"f3a70779512e\",\"kernel_name\":\"Linux\",\"kernel_release\":\"4.9.8-moby\",\"kernel_version\":\"#1 SMP Wed Feb 8 09:56:43 UTC 2017\",\"machine\":\"x86_64\",\"os\":\"GNU/Linux\",\"processor\":\"x86_64\",\"pythonV\":\"2.7.13\"}}",
-        "host-tags": {},
-        "meta": {
-            "hostname": "f3a70779512e",
-            "socket-fqdn": "f3a70779512e",
-            "socket-hostname": "f3a70779512e",
-            "timezones": [
-                "UTC",
-                "UTC"
-            ]
-        },
-        "systemStats": {
-            "cpuCores": 4,
-            "machine": "x86_64",
-            "nixV": [
-                "Ubuntu",
-                "16.04",
-                "xenial"
-            ],
-            "platform": "linux2",
-            "processor": "x86_64",
-            "pythonV": "2.7.13"
-        }
-    },
-    "time_offset_secs": 0.5003230571746826,
-    "uri_path": "/stsAgent/intake/metadata?api_key=none"
+        "platform": "linux2",
+        "processor": "x86_64",
+        "pythonV": "2.7.13"
+    }
 }
 </pre>
-
 
 
 ### Endpoint: series
