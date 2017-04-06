@@ -686,6 +686,25 @@ HTTP POST: /api/v1/series?api_key=\<api_key\>
 }
 </pre>
 
+## Forwarder status page
+
+The agent's forwarder exposes a status page at `127.0.0.1:17123/status/`. This page shows, in html, the transactions that still need to be forwarded.
+
+
+Example:
+
+| Id | Size | Error count | Next flush                 |
+|----|------|-------------|----------------------------|
+| 1  | 2063 | 1           | 2017-04-06 09:07:58        |
+| 2  | 91   | 0           | 2017-04-06 09:07:18.918453 |
+| 3  | 930  | 0           | 2017-04-06 09:07:18.920516 |
+| 4  | 91   | 0           | 2017-04-06 09:07:18.922276 |
+| 5  | 457  | 0           | 2017-04-06 09:07:33.762445 |
+| 6  | 1686 | 0           | 2017-04-06 09:07:37.969215 |
+| 7  | 91   | 0           | 2017-04-06 09:07:37.971299 |
+| 8  | 455  | 1           | 2017-04-06 09:08:23        |
+| 9  | 457  | 0           | 2017-04-06 09:07:53.774737 |
+
 ## Exceptions in checks
 Exceptions thrown in checks are logged in `/var/log/collector.log`. Checks are executed periodically, which is configurable in the check's configuration. Exceptions do not affect the periodically running of a check.
 
