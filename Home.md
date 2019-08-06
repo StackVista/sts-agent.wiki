@@ -367,8 +367,8 @@ Note: truncated processes and metrics
 	"system.uptime": 862103.6049060822,
 	"uuid": "f8c341c7a50a53759d8726c8c918c0a2",
 	"topologies": [{
-                "starts_snapshot": true,
-                "stops_snapshot": true,
+                "start_snapshot": true,
+                "stop_snapshot": true,
 		"instance": {
 			"type": "mesos",
 			"url": "http://localhost:5050"
